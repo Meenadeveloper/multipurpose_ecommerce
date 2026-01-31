@@ -1,6 +1,7 @@
-'use server'
+// Note: Server actions are not supported with static export
+// This function is kept for reference but cannot be used with 'use server'
 
-export async function addToCart(formData: FormData) {
+export function addToCart(formData: FormData) {
   // Handle form submission logic here
   const formObjectEntries = Object.fromEntries(formData.entries())
   console.log('Add to cart submitted:', formObjectEntries)

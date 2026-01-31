@@ -18,6 +18,23 @@ import Policy from '../../Policy'
 import ProductReviews from '../../ProductReviews'
 import ProductStatus from '../../ProductStatus'
 
+const PRODUCT_HANDLES = [
+  'leather-tote-bag',
+  'silk-midi-dress',
+  'denim-jacket',
+  'cashmere-sweater',
+  'linen-blazer',
+  'velvet-skirt',
+  'wool-trench-coat',
+  'cotton-shirt',
+]
+
+export function generateStaticParams() {
+  return PRODUCT_HANDLES.map((handle) => ({
+    handle,
+  }))
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params
   const product = await getProductDetailByHandle(handle)

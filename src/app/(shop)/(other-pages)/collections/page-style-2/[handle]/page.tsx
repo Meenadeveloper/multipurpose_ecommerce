@@ -9,6 +9,37 @@ import {
   PaginationPrevious,
 } from '@/shared/Pagination/Pagination'
 
+// Hardcoded collection handles for static generation
+const COLLECTION_HANDLES = [
+  'jackets',
+  't-shirts',
+  'jeans',
+  'coats',
+  'shoes',
+  'accessories',
+  'bags',
+  'explore-new-arrivals',
+  'sale-collection',
+  'sale-collection-2',
+  'digital-gift-cards',
+  'sport-kits',
+  'beauty-products',
+  'travel-kits',
+  'pets-food',
+  'women',
+  'man',
+  'footwear',
+  'jewelry',
+  'beauty',
+  'all',
+]
+
+export async function generateStaticParams() {
+  return COLLECTION_HANDLES.map((handle) => ({
+    handle,
+  }))
+}
+
 export default async function Page({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params
   const products = await getProducts()

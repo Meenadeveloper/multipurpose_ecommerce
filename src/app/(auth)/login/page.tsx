@@ -5,7 +5,6 @@ import ButtonPrimary from '@/shared/Button/ButtonPrimary'
 import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { Input } from '@/shared/input'
 import { Metadata } from 'next'
-import Form from 'next/form'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -33,12 +32,6 @@ const loginSocials = [
 ]
 
 const PageLogin = () => {
-  const handleSubmit = async (formData: FormData) => {
-    'use server'
-    const formObject = Object.fromEntries(formData.entries())
-    console.log(formObject)
-  }
-
   return (
     <div>
       <div className="container mb-24 lg:mb-32">
@@ -68,7 +61,7 @@ const PageLogin = () => {
             <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 transform border border-neutral-100 dark:border-neutral-800"></div>
           </div>
           {/* FORM */}
-          <Form action={handleSubmit}>
+          <form>
             <Fieldset>
               <FieldGroup className="sm:space-y-6">
                 <Field>
@@ -89,7 +82,7 @@ const PageLogin = () => {
                 </ButtonPrimary>
               </FieldGroup>
             </Fieldset>
-          </Form>
+          </form>
 
           {/* ==== */}
           <span className="block text-center text-sm text-neutral-700 dark:text-neutral-300">

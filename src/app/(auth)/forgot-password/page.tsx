@@ -1,7 +1,6 @@
 import ButtonPrimary from '@/shared/Button/ButtonPrimary'
 import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { Input } from '@/shared/input'
-import Form from 'next/form'
 import Link from 'next/link'
 
 export const metadata = {
@@ -10,12 +9,6 @@ export const metadata = {
 }
 
 const PageForgotPass = () => {
-  const handleSubmit = async (formData: FormData) => {
-    'use server'
-    const formObject = Object.fromEntries(formData.entries())
-    console.log(formObject)
-  }
-
   return (
     <div className="container mb-24 lg:mb-32">
       <header className="mx-auto mb-14 max-w-2xl text-center sm:mb-16 lg:mb-20">
@@ -29,7 +22,7 @@ const PageForgotPass = () => {
 
       <div className="mx-auto max-w-md space-y-6">
         {/* FORM */}
-        <Form action={handleSubmit}>
+        <form>
           <Fieldset>
             <FieldGroup>
               <Field>
@@ -41,7 +34,7 @@ const PageForgotPass = () => {
               </ButtonPrimary>
             </FieldGroup>
           </Fieldset>
-        </Form>
+        </form>
 
         {/* ==== */}
         <span className="block text-center text-sm text-neutral-700 dark:text-neutral-300">

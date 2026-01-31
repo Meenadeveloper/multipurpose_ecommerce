@@ -16,7 +16,6 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { Search01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Metadata } from 'next'
-import Form from 'next/form'
 
 export const metadata: Metadata = {
   title: 'Search',
@@ -27,20 +26,12 @@ const PageSearch = async () => {
   const products = await getProducts()
   const featuredProducts = products.slice(0, 4)
 
-  const handleFormSubmit = async (formData: FormData) => {
-    'use server'
-    const searchQuery = formData.get('search-input')?.toString() || ''
-    console.log('Search query:', searchQuery)
-    // Here you can implement the search logic, e.g., filter products based on the search query
-    // For now, we just log the search query
-  }
-
   return (
     <div>
       <div className={'h-24 w-full bg-primary-50 2xl:h-28 dark:bg-white/10'} />
       <div className="container">
         <header className="mx-auto -mt-10 flex max-w-2xl flex-col lg:-mt-7">
-          <Form action={handleFormSubmit} className="relative w-full">
+          <form className="relative w-full">
             <fieldset className="text-neutral-500 dark:text-neutral-300">
               <label htmlFor="search-input" className="sr-only">
                 Search all icons
@@ -64,7 +55,7 @@ const PageSearch = async () => {
                 <ArrowRightIcon className="size-5 text-white" />
               </ButtonCircle>
             </fieldset>
-          </Form>
+          </form>
         </header>
       </div>
 

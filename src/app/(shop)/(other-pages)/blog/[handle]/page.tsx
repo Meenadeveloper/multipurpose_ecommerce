@@ -25,6 +25,19 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   return { title, description: excerpt }
 }
 
+// Hardcoded blog post handles for static export
+const BLOG_HANDLES = [
+  'graduation-dresses-style-guide',
+  'how-to-wear-your-eid-pieces-all-year-long',
+  'the-must-have-hijabi-friendly-fabrics-for-2024',
+  'the-must-have-hijabi-friendly-fabrics-for',
+  'boost-your-conversion-rate',
+]
+
+export function generateStaticParams() {
+  return BLOG_HANDLES.map((handle) => ({ handle }))
+}
+
 export default async function Page({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params
   const { featuredImage, id, author, content, date, title, timeToRead, category, excerpt, tags } =

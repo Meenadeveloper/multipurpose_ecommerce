@@ -9,7 +9,6 @@ import { Link } from '@/shared/link'
 import { Coordinate01Icon, InformationCircleIcon, PaintBucketIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Metadata } from 'next'
-import Form from 'next/form'
 import Image from 'next/image'
 import Information from './Information'
 
@@ -20,13 +19,6 @@ export const metadata: Metadata = {
 
 const CheckoutPage = async () => {
   const cart = await getCart('id://cart')
-
-  const onSubmitFormDiscountCode = async (formData: FormData) => {
-    'use server'
-    const discountCode = formData.get('discount-code')?.toString() || ''
-    console.log('Discount code:', discountCode)
-    // Here you can implement the logic to apply the discount code
-  }
 
   const renderProduct = (product: TCardProduct) => {
     const { image, price, name, handle, id, size, color, quantity } = product
@@ -132,7 +124,7 @@ const CheckoutPage = async () => {
           </div>
 
           <div className="mt-10 border-t border-neutral-200/70 pt-6 text-sm text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
-            <Form action={onSubmitFormDiscountCode}>
+            <form>
               <Field>
                 <Label className="text-sm">Discount code</Label>
                 <div className="mt-1.5 flex gap-3">
@@ -145,7 +137,7 @@ const CheckoutPage = async () => {
                   </button>
                 </div>
               </Field>
-            </Form>
+            </form>
 
             <div className="mt-4 flex justify-between py-2.5">
               <span>Subtotal</span>

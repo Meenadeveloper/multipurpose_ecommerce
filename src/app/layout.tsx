@@ -29,7 +29,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {/* Client component: Toaster, ... */}
           <GlobalClient />
-
         </Aside.Provider>
       </body>
     </html>

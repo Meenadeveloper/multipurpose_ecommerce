@@ -13,7 +13,6 @@ import {
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Metadata } from 'next'
-import Form from 'next/form'
 import Image from 'next/image'
 
 export const metadata: Metadata = {
@@ -22,19 +21,12 @@ export const metadata: Metadata = {
 }
 
 const Page = () => {
-  const handleSubmit = async (formData: FormData) => {
-    'use server'
-    const formObject = Object.fromEntries(formData.entries())
-    console.log(formObject)
-    // Update the account
-  }
-
   return (
     <div className="flex flex-col gap-y-10 sm:gap-y-12">
       {/* HEADING */}
       <h1 className="text-2xl font-semibold sm:text-3xl">Account infomation</h1>
 
-      <Form action={handleSubmit}>
+      <form>
         <Fieldset className="flex flex-col md:flex-row">
           <div className="flex shrink-0 items-start">
             {/* AVATAR */}
@@ -115,7 +107,7 @@ const Page = () => {
             </div>
           </div>
         </Fieldset>
-      </Form>
+      </form>
     </div>
   )
 }

@@ -11,6 +11,37 @@ import {
   PaginationPrevious,
 } from '@/shared/Pagination/Pagination'
 
+// Hardcoded collection handles for static generation
+const COLLECTION_HANDLES = [
+  'jackets',
+  't-shirts',
+  'jeans',
+  'coats',
+  'shoes',
+  'accessories',
+  'bags',
+  'explore-new-arrivals',
+  'sale-collection',
+  'sale-collection-2',
+  'digital-gift-cards',
+  'sport-kits',
+  'beauty-products',
+  'travel-kits',
+  'pets-food',
+  'women',
+  'man',
+  'footwear',
+  'jewelry',
+  'beauty',
+  'all',
+]
+
+export async function generateStaticParams() {
+  return COLLECTION_HANDLES.map((handle) => ({
+    handle,
+  }))
+}
+
 export default async function Page({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params
   const products = await getProducts()
@@ -27,7 +58,9 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
 
       {/* LOOP ITEMS */}
       <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 xl:grid-cols-4">
-        {products?.map((produc) => <ProductCard data={produc} key={produc.id} />)}
+        {products?.map((produc) => (
+          <ProductCard data={produc} key={produc.id} />
+        ))}
       </div>
 
       {/* PAGINATION */}

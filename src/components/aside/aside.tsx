@@ -5,7 +5,7 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { Cancel01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import clsx from 'clsx'
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
 
 /**
  * Drawer component that opens on user click.
@@ -132,12 +132,20 @@ export function AsideProvider({ children }: { children: ReactNode }) {
   const [type, setType] = useState<AsideType>('closed')
   const [productQuickViewHandle, setProductQuickViewHandle] = useState<string>()
 
+  const handleClose = useCallback(() => {
+    setType('closed')
+  }, [])
+
+  const handleOpen = useCallback((mode: AsideType) => {
+    setType(mode)
+  }, [])
+
   return (
     <AsideContext.Provider
       value={{
         type,
-        open: setType,
-        close: () => setType('closed'),
+        open: handleOpen,
+        close: handleClose,
         productQuickViewHandle,
         setProductQuickViewHandle,
       }}

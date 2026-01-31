@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   images: {
+    unoptimized: true,
     minimumCacheTTL: 2678400 * 12, // 6 months
     remotePatterns: [
       {

@@ -1,7 +1,6 @@
 import ButtonPrimary from '@/shared/Button/ButtonPrimary'
 import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { Input } from '@/shared/input'
-import Form from 'next/form'
 
 export const metadata = {
   title: 'Account - Password',
@@ -9,12 +8,6 @@ export const metadata = {
 }
 
 const Page = () => {
-  const handleSubmit = async (formData: FormData) => {
-    'use server'
-    const formObject = Object.fromEntries(formData.entries())
-    console.log(formObject)
-  }
-
   return (
     <div className="flex flex-col gap-y-10 sm:gap-y-12">
       {/* HEADING */}
@@ -23,7 +16,7 @@ const Page = () => {
         <p className="mt-4 text-neutral-500 dark:text-neutral-400">Update your password to keep your account secure.</p>
       </div>
 
-      <Form action={handleSubmit}>
+      <form>
         <Fieldset>
           <FieldGroup className="max-w-xl">
             <Field>
@@ -43,7 +36,7 @@ const Page = () => {
             </div>
           </FieldGroup>
         </Fieldset>
-      </Form>
+      </form>
     </div>
   )
 }

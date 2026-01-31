@@ -6,7 +6,6 @@ import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { Input } from '@/shared/input'
 import { Textarea } from '@/shared/textarea'
 import { Metadata } from 'next'
-import Form from 'next/form'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -29,13 +28,6 @@ const info = [
 ]
 
 const PageContact = async () => {
-  const handleSubmit = async (formData: FormData) => {
-    'use server'
-    const formObject = Object.fromEntries(formData.entries())
-    console.log(formObject)
-    // Here you can implement the logic to handle the form submission, e.g., send an email or save to a database
-  }
-
   return (
     <div className="pt-12 pb-16 sm:py-16 lg:py-24">
       <div className="container mx-auto flex max-w-6xl flex-col gap-y-16 lg:gap-y-28">
@@ -59,7 +51,7 @@ const PageContact = async () => {
           </div>
 
           <div>
-            <Form action={handleSubmit}>
+            <form>
               <Fieldset>
                 <FieldGroup>
                   <Field>
@@ -77,7 +69,7 @@ const PageContact = async () => {
                   <ButtonPrimary type="submit">Send Message</ButtonPrimary>
                 </FieldGroup>
               </Fieldset>
-            </Form>
+            </form>
           </div>
         </div>
 

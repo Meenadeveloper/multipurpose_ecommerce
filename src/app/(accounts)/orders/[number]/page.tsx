@@ -20,6 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ number: s
   return { title: 'Order' + orderNumber, description: status }
 }
 
+// Hardcoded order numbers for static export
+const ORDER_NUMBERS = ['4657', '123456789']
+
+export function generateStaticParams() {
+  return ORDER_NUMBERS.map((number) => ({ number }))
+}
+
 const Page = async ({ params }: { params: Promise<{ number: string }> }) => {
   const { number } = await params
   const order = await getOrder(number)
