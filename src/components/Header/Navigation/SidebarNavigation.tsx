@@ -111,14 +111,14 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
       <Divider className="mb-6" />
 
       {/* FOR OUR DEMO */}
-      <ButtonPrimary
+      {/* <ButtonPrimary
         href="https://themeforest.net/item/ciseco-shop-ecommerce-nextjs-template/44210635"
         target="_blank"
         rel="noopener noreferrer"
         className="px-8!"
       >
         Buy this template
-      </ButtonPrimary>
+      </ButtonPrimary> */}
     </div>
   )
 }
